@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>购物车 · 当当网</title>
+    <style>
+        /* ===== 全局重置 & 字体 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+            color: #1e1e2a;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        a { text-decoration: none; color: #666; }
+        a:hover { color: #c81623; }
+        ul { list-style: none; }
+
+        /* ===== 夜间 / 护眼 模式 ===== */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        body.dark-mode .top-bar,
+        body.dark-mode .main-header,
+        body.dark-mode .cart-main,
+        body.dark-mode .cart-sidebar,
+        body.dark-mode .cart-header-row,
+        body.dark-mode .cart-item-row,
+        body.dark-mode .cart-footer,
+        body.dark-mode .modal-card,
+        body.dark-mode .checkout-page {
+            background-color: #2a2a2a !important;
+            color: #e0e0e0 !important;
+            border-color: #444 !important;
+        }
+        body.dark-mode .search-form,
+        body.dark-mode .search-category-select,
+        body.dark-mode .category-dropdown-menu,
+        body.dark-mode .action-button,
+        body.dark-mode .cart-button,
+        body.dark-mode .side-rec-item,
+        body.dark-mode .qty-control,
+        body.dark-mode .checkout-card {
+            background-color: #333 !important;
+            color: #ccc !important;
+            border-color: #555 !important;
+        }
+        body.dark-mode .qty-control input { color: #fff; }
+        body.dark-mode .checkout-btn { background-color: #a0141c; }
+        body.dark-mode .go-top-btn { background-color: #a0141c; }
+
+        body.eye-care-mode {
+            background-color: #c7edcc;
+            color: #1e3a2a;
+        }
+        body.eye-care-mode .top-bar,
+        body.eye-care-mode .main-header,
+        body.eye-care-mode .cart-main,
+        body.eye-care-mode .cart-sidebar,
+        body.eye-care-mode .cart-header-row,
+        body.eye-care-mode .cart-item-row,
+        body.eye-care-mode .cart-footer,
+        body.eye-care-mode .modal-card,
+        body.eye-care-mode .checkout-page {
+            background-color: #d9f0dd !important;
+            color: #1e3a2a !important;
+            border-color: #8fbc8f !important;
+        }
+        body.eye-care-mode .search-form,
+        body.eye-care-mode .search-category-select,
+        body.eye-care-mode .category-dropdown-menu,
+        body.eye-care-mode .action-button,
+        body.eye-care-mode .cart-button,
+        body.eye-care-mode .side-rec-item,
+        body.eye-care-mode .qty-control,
+        body.eye-care-mode .checkout-card {
+            background-color: #e8f5e9 !important;
+            color: #1e3a2a !important;
+            border-color: #a3c9a3 !important;
+        }
+        body.eye-care-mode .qty-control input { color: #1e3a2a; }
+        body.eye-care-mode .checkout-btn { background-color: #2e7d32; }
+        body.eye-care-mode .go-top-btn { background-color: #2e7d32; }
+
+        /* ===== 顶部条 ===== */
+        .top-bar {
+            background: #f5f5f5;
+            border-bottom: 1px solid #e5e5e5;
+            height: 30px;
+            line-height: 30px;
+            font-size: 12px;
+        }
+        .top-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-left, .top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cart-icon-small {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .cart-icon-small img { width: 14px; height: 14px; }
+        .cart-count-badge {
+            background: #e4393c;
+            color: #fff;
+            border-radius: 10px;
+            padding: 0 6px;
+            font-size: 11px;
+        }
+
+        /* ===== 主题切换栏 ===== */
+        .theme-switch-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 8px 20px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .theme-switch-bar button {
+            padding: 4px 16px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .theme-switch-bar button:hover { background: #e5e5e5; }
+        .theme-switch-bar button.active-theme { border-color: #c81623; color: #c81623; font-weight: 600; }
+
+        /* ===== 主头部 ===== */
+        .main-header {
+            max-width: 1320px;
+            margin: 18px auto 10px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo img { height: 55px; }
+        .search-container {
+            flex: 1;
+            min-width: 280px;
+            max-width: 530px;
+        }
+        .search-form {
+            display: flex;
+            height: 38px;
+            border: 2px solid #c81623;
+            background: #fff;
+            position: relative;
+        }
+        .search-category-select {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90px;
+            padding: 0 10px;
+            background: #f9f9f9;
+            border-right: 1px solid #eee;
+            cursor: pointer;
+            font-size: 12px;
+            position: relative;
+        }
+        .category-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: -2px;
+            width: 160px;
+            background: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 50;
+        }
+        .search-category-select:hover .category-dropdown-menu { display: block; }
+        .category-dropdown-menu li {
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .category-dropdown-menu li:hover { background: #f5f5f5; color: #c81623; }
+        .search-input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 15px;
+            font-size: 14px;
+        }
+        .search-submit-btn {
+            width: 80px;
+            background: #c81623;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-submit-btn svg { width: 20px; fill: #fff; }
+        .user-action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 38px;
+            background: #fff;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cart-button { border-color: #c81623; color: #c81623; }
+        .cart-button:hover { background: #c81623; color: #fff; }
+
+        /* ===== 购物车页面主体 ===== */
+        .cart-page-wrapper {
+            max-width: 1320px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .cart-title-bar {
+            font-size: 22px;
+            font-weight: 600;
+            padding: 10px 0 16px;
+            border-bottom: 2px solid #c81623;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cart-title-bar small {
+            font-size: 14px;
+            font-weight: normal;
+            color: #999;
+        }
+        .cart-layout {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .cart-main {
+            flex: 3;
+            min-width: 480px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .cart-header-row {
+            display: flex;
+            background: #f9f9f9;
+            padding: 14px 20px;
+            font-size: 13px;
+            color: #666;
+            border-radius: 16px 16px 0 0;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+        .cart-header-row .col-check { width: 40px; }
+        .cart-header-row .col-img { width: 70px; }
+        .cart-header-row .col-name { flex: 1; padding-left: 10px; }
+        .cart-header-row .col-price { width: 110px; text-align: center; }
+        .cart-header-row .col-num { width: 130px; text-align: center; }
+        .cart-header-row .col-total { width: 110px; text-align: center; }
+        .cart-header-row .col-action { width: 80px; text-align: center; }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.1s;
+        }
+        .cart-item-row:hover { background: #fafafa; }
+        .cart-item-row .col-check { width: 40px; }
+        .cart-item-row .col-check input[type="checkbox"] {
+            width: 18px; height: 18px; accent-color: #c81623; cursor: pointer;
+        }
+        .cart-item-row .col-img { width: 70px; }
+        .cart-item-row .col-img img {
+            width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;
+        }
+        .cart-item-row .col-name {
+            flex: 1;
+            padding-left: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #333;
+        }
+        .cart-item-row .col-price { width: 110px; text-align: center; color: #c81623; font-weight: 600; }
+        .cart-item-row .col-num { width: 130px; text-align: center; }
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .qty-control button {
+            background: transparent;
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            color: #555;
+            transition: 0.1s;
+        }
+        .qty-control button:hover { background: #f0f0f0; color: #c81623; }
+        .qty-control input {
+            width: 38px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            height: 30px;
+        }
+        .cart-item-row .col-total { width: 110px; text-align: center; font-weight: 600; color: #c81623; }
+        .cart-item-row .col-action { width: 80px; text-align: center; }
+        .cart-item-row .col-action a {
+            color: #999;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .cart-item-row .col-action a:hover { color: #c81623; }
+
+        .cart-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #fcfcfc;
+            border-radius: 0 0 16px 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .cart-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        .cart-footer-left input[type="checkbox"] {
+            width: 18px; height: 18px; accent-color: #c81623; cursor: pointer;
+        }
+        .cart-footer-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .total-price-block {
+            font-size: 16px;
+            color: #666;
+        }
+        .total-price-block strong {
+            font-size: 24px;
+            color: #c81623;
+            font-weight: 700;
+        }
+        .checkout-btn {
+            background: #c81623;
+            color: #fff;
+            border: none;
+            padding: 12px 38px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(200,22,35,0.2);
+        }
+        .checkout-btn:hover { background: #a0141c; transform: scale(1.02); }
+
+        .cart-empty-tip {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        /* ===== 右侧推荐 ===== */
+        .cart-sidebar {
+            flex: 1;
+            min-width: 220px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            height: fit-content;
+        }
+        .cart-sidebar h4 {
+            font-size: 16px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .side-rec-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+        .side-rec-item img {
+            width: 60px; height: 60px; object-fit: cover; border-radius: 8px;
+        }
+        .side-rec-item .rec-info {
+            flex: 1;
+        }
+        .side-rec-item .rec-info .name {
+            font-size: 13px;
+            line-height: 1.3;
+            color: #333;
+        }
+        .side-rec-item .rec-info .price {
+            color: #c81623;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .side-rec-item .rec-add {
+            background: #c81623;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* ===== 回到顶部 ===== */
+        .go-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: #c81623;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .go-top-btn.show { opacity: 1; pointer-events: auto; }
+        .go-top-btn:hover { background: #a0141c; transform: scale(1.05); }
+        .go-top-btn svg { width: 28px; height: 28px; fill: white; }
+
+        /* ===== 登录/注册 模态框 ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+        .modal-card {
+            background: white; width: 420px; max-width: 92%; padding: 30px 25px;
+            border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-card h2 { text-align: center; margin-bottom: 18px; color: #c81623; }
+        .modal-card input {
+            width: 100%; padding: 12px 15px; margin: 10px 0; border: 1px solid #ddd;
+            border-radius: 40px; font-size: 14px; outline: none;
+        }
+        .modal-card input:focus { border-color: #c81623; }
+        .modal-card .btn {
+            width: 100%; padding: 12px; background: #c81623; color: white;
+            border: none; border-radius: 40px; font-size: 16px; font-weight: bold;
+            margin-top: 15px; cursor: pointer;
+        }
+        .modal-link { color: #c81623; cursor: pointer; text-decoration: underline; }
+        .modal-close { position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; color: #888; }
+        .modal-close:hover { color: #333; }
+        .login-prompt { text-align: center; padding: 20px 10px; font-size: 16px; }
+        .blue-link { color: #0056b3; font-weight: bold; cursor: pointer; }
+
+        /* ===== 结算页面 (独立) ===== */
+        .checkout-page {
+            max-width: 1320px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: none;
+        }
+        .checkout-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .checkout-card h2 {
+            border-bottom: 2px solid #c81623;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+        .checkout-row {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .checkout-col {
+            flex: 1;
+            min-width: 240px;
+        }
+        .checkout-col label {
+            display: block;
+            font-weight: 600;
+            margin: 16px 0 6px;
+            font-size: 14px;
+        }
+        .checkout-col input, .checkout-col select, .checkout-col textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+        .checkout-col input:focus, .checkout-col select:focus, .checkout-col textarea:focus {
+            border-color: #c81623;
+        }
+        .checkout-col textarea { resize: vertical; min-height: 60px; }
+        .payment-options {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            padding: 6px 16px;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .payment-options label:hover { border-color: #c81623; }
+        .payment-options input[type="radio"] { accent-color: #c81623; width: 16px; height: 16px; }
+        .submit-order-btn {
+            background: #c81623;
+            color: #fff;
+            border: none;
+            padding: 14px 48px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: 0.2s;
+        }
+        .submit-order-btn:hover { background: #a0141c; transform: scale(1.02); }
+        .back-to-cart {
+            display: inline-block;
+            margin-top: 12px;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .back-to-cart:hover { color: #c81623; }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .cart-main { min-width: 0; width: 100%; }
+            .cart-header-row { display: none; }
+            .cart-item-row { flex-wrap: wrap; padding: 12px 12px; }
+            .cart-item-row .col-img { width: 50px; }
+            .cart-item-row .col-name { width: 100%; padding-left: 0; margin-top: 6px; }
+            .cart-item-row .col-price, .cart-item-row .col-num, .cart-item-row .col-total, .cart-item-row .col-action {
+                width: auto;
+                flex: 1;
+                text-align: left;
+                margin-top: 6px;
+            }
+            .qty-control input { width: 30px; }
+            .cart-footer { flex-direction: column; align-items: flex-start; }
+            .cart-footer-right { width: 100%; justify-content: space-between; }
+        }
+        @media (max-width: 480px) {
+            .main-header { flex-direction: column; align-items: stretch; }
+            .search-container { min-width: 0; }
+            .user-action-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部条 -->
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <div class="top-left">
+            <span>欢迎光临当当网，请</span>
+            <a href="#" id="loginLinkTop">登录</a>
+            <span>成为会员</span>
+        </div>
+        <div class="top-right">
+            <!-- ===== 返回主页链接 ===== -->
+            <a href="wanzheng3.html" class="cart-icon-small" style="display:flex; align-items:center; gap:4px; cursor:pointer; text-decoration:none; color:#666;">
+                <span>🏠 返回主页</span>
+            </a>
+            <span>|</span>
+            <a href="cart.html" class="cart-icon-small">
+                <img src="./images/3/shoppingcar.png" alt="购物车">
+                <span>购物车</span>
+                <span class="cart-count-badge" id="globalCartCount">0</span>
+            </a>
+            <span>|</span>
+            <a href="#">我的订单</a>
+            <span>|</span>
+            <a href="#">客户服务</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 主题切换栏 ===== -->
+<div class="theme-switch-bar">
+    <button id="themeDefault" class="active-theme">☀️ 白天</button>
+    <button id="themeDark">🌙 黑夜</button>
+    <button id="themeEye">🌿 护眼</button>
+</div>
+
+<!-- 主头部 -->
+<div class="main-header">
+    <div class="logo"><img src="./images/3/tademark.png" alt="当当网"></div>
+    <div class="search-container">
+        <div class="search-form">
+            <div class="search-category-select">
+                <span>全部分类</span>
+                <span>▼</span>
+                <ul class="category-dropdown-menu">
+                    <li>图书</li><li>童书</li><li>电子书</li><li>服装</li><li>家居</li>
+                </ul>
+            </div>
+            <input type="text" class="search-input-field" placeholder="特工学校">
+            <button class="search-submit-btn">
+                <svg viewBox="0 0 1024 1024"><path d="M906.5 847.5L725.7 666.7c48.6-59.8 77.8-136 77.8-219.5 0-192.9-156.9-349.8-349.8-349.8S104 254.2 104 447.1s156.9 349.8 349.8 349.8c83.6 0 159.8-29.2 219.5-77.8l180.8 180.8c12.5 12.5 32.8 12.5 45.3 0l7.1-7.1c12.4-12.5 12.4-32.8 0-45.3zM453.7 724.9c-153.6 0-277.8-124.2-277.8-277.8 0-153.6 124.2-277.8 277.8-277.8s277.8 124.2 277.8 277.8c0 153.6-124.2 277.8-277.8 277.8z"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="user-action-buttons">
+        <div class="action-button cart-button" id="cartBtnHeader">
+            <img src="./images/3/shoppingcar.png" alt="购物车"> 购物车
+        </div>
+        <div class="action-button order-button">我的订单</div>
+    </div>
+</div>
+
+<!-- ===== 购物车页面 ===== -->
+<div id="cartPage" class="cart-page-wrapper">
+    <div class="cart-title-bar">
+        🛒 购物车 <small>共 <span id="cartTotalCount">0</span> 件商品</small>
+    </div>
+    <div class="cart-layout">
+        <div class="cart-main" id="cartMainArea">
+            <div class="cart-header-row">
+                <div class="col-check"><input type="checkbox" id="selectAllCheckbox" checked></div>
+                <div class="col-img">图片</div>
+                <div class="col-name">商品名称</div>
+                <div class="col-price">单价</div>
+                <div class="col-num">数量</div>
+                <div class="col-total">小计</div>
+                <div class="col-action">操作</div>
+            </div>
+            <div id="cartItemsContainer"></div>
+            <div class="cart-footer">
+                <div class="cart-footer-left">
+                    <label><input type="checkbox" id="selectAllFooter" checked> 全选</label>
+                    <span>已选 <strong id="selectedCount">0</strong> 件</span>
+                    <a href="#" style="color:#999;">清空购物车</a>
+                </div>
+                <div class="cart-footer-right">
+                    <div class="total-price-block">
+                        合计：<strong id="totalPriceDisplay">¥0.00</strong>
+                    </div>
+                    <button class="checkout-btn" id="goCheckoutBtn">去结算</button>
+                </div>
+            </div>
+        </div>
+        <div class="cart-sidebar">
+            <h4>❤️ 你可能还喜欢</h4>
+            <div id="sideRecommendations"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 结算页面 (独立) ===== -->
+<div id="checkoutPage" class="checkout-page">
+    <div class="checkout-card">
+        <h2>📦 订单结算</h2>
+        <div class="checkout-row">
+            <div class="checkout-col">
+                <label>收货地址</label>
+                <input type="text" id="addressInput" placeholder="请输入详细地址" value="北京市朝阳区建国路88号SOHO现代城">
+                <label>收货人</label>
+                <input type="text" id="receiverInput" placeholder="收货人姓名" value="张三">
+                <label>手机号</label>
+                <input type="text" id="phoneInput" placeholder="手机号" value="13800138000">
+                <label>备注</label>
+                <textarea id="remarkInput" placeholder="订单备注 (选填)"></textarea>
+            </div>
+            <div class="checkout-col">
+                <label>支付方式</label>
+                <div class="payment-options">
+                    <label><input type="radio" name="payment" value="wechat" checked> 微信支付</label>
+                    <label><input type="radio" name="payment" value="alipay"> 支付宝</label>
+                    <label><input type="radio" name="payment" value="card"> 银行卡</label>
+                </div>
+                <label>订单金额</label>
+                <div style="font-size:24px; color:#c81623; font-weight:700;" id="checkoutTotal">¥0.00</div>
+                <button class="submit-order-btn" id="submitOrderBtn">提交订单</button>
+                <div class="back-to-cart" id="backToCartBtn">← 返回购物车</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 回到顶部 -->
+<div class="go-top-btn" id="goTopBtn">
+    <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</div>
+
+<script>
+    (function() {
+        // ========== 从 localStorage 读取购物车数据 ==========
+        let cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+        if (cartItems.length === 0) {
+            cartItems = [
+                { id: 101, name: '现代文学巨匠茅盾经典', price: 9.9, img: 'images/3/limit(1).jpg', qty: 1, checked: true },
+                { id: 102, name: '二十世纪中文小说杰出代表', price: 12.8, img: 'images/3/limit(2).jpg', qty: 2, checked: true },
+                { id: 103, name: '小学语文同步阅读', price: 7.1, img: 'images/3/limit(3).jpg', qty: 1, checked: true },
+                { id: 104, name: '语文大阅读·经典名著', price: 22.4, img: 'images/3/limit(4).jpg', qty: 1, checked: false },
+            ];
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+        }
+
+        let currentUser = null;
+
+        // ========== DOM ==========
+        const container = document.getElementById('cartItemsContainer');
+        const totalPriceEl = document.getElementById('totalPriceDisplay');
+        const selectedCountEl = document.getElementById('selectedCount');
+        const cartTotalCount = document.getElementById('cartTotalCount');
+        const selectAllTop = document.getElementById('selectAllCheckbox');
+        const selectAllFooter = document.getElementById('selectAllFooter');
+        const goTopBtn = document.getElementById('goTopBtn');
+
+        // ========== 渲染购物车 ==========
+        function renderCart() {
+            let html = '';
+            let total = 0;
+            let selected = 0;
+            let allChecked = cartItems.length > 0 && cartItems.every(item => item.checked);
+
+            cartItems.forEach((item, idx) => {
+                const subtotal = item.price * item.qty;
+                if (item.checked) {
+                    total += subtotal;
+                    selected += item.qty;
+                }
+                html += `
+                    <div class="cart-item-row" data-index="${idx}">
+                        <div class="col-check">
+                            <input type="checkbox" class="item-checkbox" data-index="${idx}" ${item.checked ? 'checked' : ''}>
+                        </div>
+                        <div class="col-img">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/60x60'">
+                        </div>
+                        <div class="col-name">${item.name}</div>
+                        <div class="col-price">¥${item.price.toFixed(2)}</div>
+                        <div class="col-num">
+                            <div class="qty-control">
+                                <button class="qty-minus" data-index="${idx}">−</button>
+                                <input type="text" value="${item.qty}" readonly class="qty-input" data-index="${idx}">
+                                <button class="qty-plus" data-index="${idx}">+</button>
+                            </div>
+                        </div>
+                        <div class="col-total">¥${subtotal.toFixed(2)}</div>
+                        <div class="col-action">
+                            <a class="remove-item" data-index="${idx}">删除</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (cartItems.length === 0) {
+                html = `<div class="cart-empty-tip">🛒 购物车空空如也，去逛逛吧</div>`;
+                document.querySelector('.cart-header-row').style.display = 'none';
+                document.querySelector('.cart-footer').style.display = 'none';
+            } else {
+                document.querySelector('.cart-header-row').style.display = 'flex';
+                document.querySelector('.cart-footer').style.display = 'flex';
+            }
+
+            container.innerHTML = html;
+            totalPriceEl.textContent = `¥${total.toFixed(2)}`;
+            selectedCountEl.textContent = selected;
+            cartTotalCount.textContent = cartItems.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('globalCartCount').textContent = cartItems.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('checkoutTotal').textContent = `¥${total.toFixed(2)}`;
+
+            selectAllTop.checked = allChecked;
+            selectAllFooter.checked = allChecked;
+            attachCartEvents();
+            
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+        }
+
+        function attachCartEvents() {
+            document.querySelectorAll('.item-checkbox').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const idx = parseInt(this.dataset.index);
+                    cartItems[idx].checked = this.checked;
+                    renderCart();
+                });
+            });
+            document.querySelectorAll('.qty-minus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    if (cartItems[idx].qty > 1) {
+                        cartItems[idx].qty--;
+                        renderCart();
+                    }
+                });
+            });
+            document.querySelectorAll('.qty-plus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    cartItems[idx].qty++;
+                    renderCart();
+                });
+            });
+            document.querySelectorAll('.remove-item').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const idx = parseInt(this.dataset.index);
+                    cartItems.splice(idx, 1);
+                    renderCart();
+                });
+            });
+        }
+
+        function setAllChecked(checked) {
+            cartItems.forEach(item => item.checked = checked);
+            renderCart();
+        }
+        selectAllTop.addEventListener('change', function() { setAllChecked(this.checked); });
+        selectAllFooter.addEventListener('change', function() { setAllChecked(this.checked); });
+
+        // ========== 结算 / 页面切换 ==========
+        document.getElementById('goCheckoutBtn').addEventListener('click', function() {
+            if (!currentUser) {
+                showLoginModal();
+                return;
+            }
+            const selectedItems = cartItems.filter(item => item.checked);
+            if (selectedItems.length === 0) {
+                alert('请至少选择一件商品');
+                return;
+            }
+            document.getElementById('cartPage').style.display = 'none';
+            document.getElementById('checkoutPage').style.display = 'block';
+            renderCart();
+        });
+
+        document.getElementById('backToCartBtn').addEventListener('click', function() {
+            document.getElementById('checkoutPage').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'block';
+        });
+
+        document.getElementById('submitOrderBtn').addEventListener('click', function() {
+            const address = document.getElementById('addressInput').value.trim();
+            const receiver = document.getElementById('receiverInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            if (!address || !receiver || !phone) {
+                alert('请完整填写收货信息');
+                return;
+            }
+            if (!/^1\d{10}$/.test(phone)) {
+                alert('手机号格式不正确');
+                return;
+            }
+            // 从购物车移除已购商品
+            cartItems = cartItems.filter(item => !item.checked);
+            renderCart();
+            
+            document.getElementById('checkoutPage').style.display = 'none';
+            
+            const successOverlay = document.createElement('div');
+            successOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+                flex-direction: column;
+            `;
+            successOverlay.id = 'successOverlay';
+            
+            const flowerImg = document.createElement('img');
+            flowerImg.src = 'images/3/flower.png';
+            flowerImg.style.cssText = `
+                width: 300px;
+                height: 300px;
+                object-fit: contain;
+                border-radius: 20px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+                background: white;
+                padding: 10px;
+            `;
+            flowerImg.onerror = function() {
+                this.style.display = 'none';
+                const fallbackText = document.createElement('div');
+                fallbackText.textContent = '🌸';
+                fallbackText.style.cssText = 'font-size: 100px; color: white;';
+                successOverlay.insertBefore(fallbackText, successOverlay.firstChild);
+            };
+            
+            const thanksText = document.createElement('div');
+            thanksText.textContent = '谢谢惠顾！';
+            thanksText.style.cssText = `
+                color: #fff;
+                font-size: 48px;
+                font-weight: bold;
+                margin-top: 30px;
+                text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+                font-family: "Microsoft YaHei", sans-serif;
+            `;
+            
+            successOverlay.appendChild(flowerImg);
+            successOverlay.appendChild(thanksText);
+            document.body.appendChild(successOverlay);
+
+            setTimeout(() => {
+                const overlay = document.getElementById('successOverlay');
+                if (overlay) overlay.remove();
+                document.getElementById('cartPage').style.display = 'block';
+                document.getElementById('checkoutPage').style.display = 'none';
+                renderCart();
+            }, 3000);
+        });
+
+        // ========== 登录 ==========
+        function showLoginModal() {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-close">×</div>
+                    <h2>登录</h2>
+                    <input type="text" id="loginPhone" placeholder="手机号">
+                    <input type="password" id="loginPassword" placeholder="密码">
+                    <button class="btn" id="loginBtn">登录</button>
+                    <p style="margin-top:12px;">没有账号？<span class="modal-link" id="goToRegister">立即注册</span></p>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.querySelector('.modal-close').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+            overlay.querySelector('#loginBtn').addEventListener('click', () => {
+                const phone = overlay.querySelector('#loginPhone').value.trim();
+                const pwd = overlay.querySelector('#loginPassword').value;
+                if (!phone || !pwd) { alert('请输入手机号和密码'); return; }
+                if (!/^1\d{10}$/.test(phone)) { alert('手机号格式不正确'); return; }
+                currentUser = { phone, password: pwd };
+                alert('登录成功');
+                overlay.remove();
+                renderCart();
+            });
+            overlay.querySelector('#goToRegister').addEventListener('click', () => {
+                overlay.remove();
+                showRegisterModal();
+            });
+        }
+
+        function showRegisterModal() {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-close">×</div>
+                    <h2>注册</h2>
+                    <input type="text" id="regPhone" placeholder="手机号">
+                    <input type="text" id="regCode" placeholder="验证码 (6位数字)">
+                    <input type="password" id="regPassword" placeholder="密码(数字+字母,至少6位)">
+                    <button class="btn" id="registerBtn">注册</button>
+                    <p style="margin-top:12px;">已有账号？<span class="modal-link" id="goToLogin">去登录</span></p>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.querySelector('#registerBtn').addEventListener('click', () => {
+                const phone = overlay.querySelector('#regPhone').value.trim();
+                const code = overlay.querySelector('#regCode').value.trim();
+                const pwd = overlay.querySelector('#regPassword').value;
+                if (!phone || !code || !pwd) { alert('请完整填写'); return; }
+                if (!/^1\d{10}$/.test(phone)) { alert('手机号格式不正确'); return; }
+                if (!/^\d{6}$/.test(code)) { alert('验证码6位数字'); return; }
+                if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/.test(pwd)) {
+                    alert('密码需含数字和字母，至少6位'); return;
+                }
+                currentUser = { phone, password: pwd };
+                alert('注册成功，自动登录');
+                overlay.remove();
+                renderCart();
+            });
+            overlay.querySelector('#goToLogin').addEventListener('click', () => { overlay.remove(); showLoginModal(); });
+        }
+
+        // ========== 主题 ==========
+        function setupThemes() {
+            const defaultBtn = document.getElementById('themeDefault');
+            const darkBtn = document.getElementById('themeDark');
+            const eyeBtn = document.getElementById('themeEye');
+            defaultBtn.addEventListener('click', () => {
+                document.body.classList.remove('dark-mode', 'eye-care-mode');
+                defaultBtn.classList.add('active-theme');
+                darkBtn.classList.remove('active-theme');
+                eyeBtn.classList.remove('active-theme');
+            });
+            darkBtn.addEventListener('click', () => {
+                document.body.classList.remove('eye-care-mode');
+                document.body.classList.add('dark-mode');
+                darkBtn.classList.add('active-theme');
+                defaultBtn.classList.remove('active-theme');
+                eyeBtn.classList.remove('active-theme');
+            });
+            eyeBtn.addEventListener('click', () => {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('eye-care-mode');
+                eyeBtn.classList.add('active-theme');
+                defaultBtn.classList.remove('active-theme');
+                darkBtn.classList.remove('active-theme');
+            });
+        }
+
+        // ========== 侧边栏推荐 ==========
+        function renderSidebar() {
+            const recs = [
+                { name: '林家铺子', price: 13.5, img: 'images/3/limit(7).jpg' },
+                { name: '五六年级课外阅读', price: 19.8, img: 'images/3/limit(8).jpg' },
+                { name: '镜花缘', price: 12.8, img: 'images/3/limit(10).jpg' },
+            ];
+            const container = document.getElementById('sideRecommendations');
+            let html = '';
+            recs.forEach(item => {
+                html += `
+                    <div class="side-rec-item">
+                        <img src="${item.img}" onerror="this.src='https://placehold.co/60x60'">
+                        <div class="rec-info">
+                            <div class="name">${item.name}</div>
+                            <div class="price">¥${item.price.toFixed(2)}</div>
+                        </div>
+                        <button class="rec-add" data-name="${item.name}">+</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            container.querySelectorAll('.rec-add').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = this.dataset.name;
+                    const existing = cartItems.find(item => item.name === name);
+                    if (existing) {
+                        existing.qty += 1;
+                    } else {
+                        cartItems.push({ id: Date.now(), name: name, price: 12.8, img: 'images/3/limit(1).jpg', qty: 1, checked: true });
+                    }
+                    renderCart();
+                    alert(`已添加「${name}」到购物车`);
+                });
+            });
+        }
+
+        // ========== 登录入口 ==========
+        document.getElementById('loginLinkTop').addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginModal();
+        });
+
+        // ========== 回到顶部 ==========
+        window.addEventListener('scroll', () => {
+            goTopBtn.classList.toggle('show', window.scrollY > 300);
+        });
+        goTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========== 清空购物车 ==========
+        document.querySelector('.cart-footer-left a')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('确定清空购物车吗？')) {
+                cartItems = [];
+                renderCart();
+            }
+        });
+
+        // ========== 初始化 ==========
+        renderCart();
+        renderSidebar();
+        setupThemes();
+
+    })();
+</script>
+</body>
+</html>

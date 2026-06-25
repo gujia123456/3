@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>当当网 · 完整版 | 图书·限时抢购·畅销推荐</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f5f3ef;
+            color: #1e1e2a;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        a { text-decoration: none; color: #666; }
+        a:hover { color: #c81623; }
+        ul { list-style: none; }
+
+        /* ========== 夜间 / 护眼 模式 ========== */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        body.dark-mode .top-bar,
+        body.dark-mode .main-header,
+        body.dark-mode .sidebar-menu,
+        body.dark-mode .sidebar-popup-panel,
+        body.dark-mode .carousel-container,
+        body.dark-mode .promo-item,
+        body.dark-mode .announcement-panel,
+        body.dark-mode .products-left-column,
+        body.dark-mode .recommend-sidebar,
+        body.dark-mode .book-ebook-section,
+        body.dark-mode .footer-wrapper,
+        body.dark-mode .search-result-area,
+        body.dark-mode .modal-card {
+            background-color: #2a2a2a !important;
+            color: #e0e0e0 !important;
+            border-color: #444 !important;
+        }
+        body.dark-mode .search-form,
+        body.dark-mode .search-category-select,
+        body.dark-mode .category-dropdown-menu,
+        body.dark-mode .action-button,
+        body.dark-mode .cart-button,
+        body.dark-mode .order-button,
+        body.dark-mode .announcement-tabs,
+        body.dark-mode .announcement-tab-btn,
+        body.dark-mode .product-card-item,
+        body.dark-mode .recommend-card,
+        body.dark-mode .book-card,
+        body.dark-mode .ranking-item,
+        body.dark-mode .hover-preview-card,
+        body.dark-mode .footer-guarantees .guarantee-item img,
+        body.dark-mode .footer-services,
+        body.dark-mode .service-column ul li a,
+        body.dark-mode .footer-links a,
+        body.dark-mode .copyright-area p,
+        body.dark-mode .licenses span {
+            background-color: #333 !important;
+            color: #ccc !important;
+            border-color: #555 !important;
+        }
+        body.dark-mode .search-submit-btn {
+            background-color: #a0141c !important;
+        }
+        body.dark-mode .go-top-btn {
+            background-color: #a0141c !important;
+        }
+        /* 护眼模式 (绿色背景) */
+        body.eye-care-mode {
+            background-color: #c7edcc;
+            color: #1e3a2a;
+        }
+        body.eye-care-mode .top-bar,
+        body.eye-care-mode .main-header,
+        body.eye-care-mode .sidebar-menu,
+        body.eye-care-mode .sidebar-popup-panel,
+        body.eye-care-mode .carousel-container,
+        body.eye-care-mode .promo-item,
+        body.eye-care-mode .announcement-panel,
+        body.eye-care-mode .products-left-column,
+        body.eye-care-mode .recommend-sidebar,
+        body.eye-care-mode .book-ebook-section,
+        body.eye-care-mode .footer-wrapper,
+        body.eye-care-mode .search-result-area,
+        body.eye-care-mode .modal-card {
+            background-color: #d9f0dd !important;
+            color: #1e3a2a !important;
+            border-color: #8fbc8f !important;
+        }
+        body.eye-care-mode .search-form,
+        body.eye-care-mode .search-category-select,
+        body.eye-care-mode .category-dropdown-menu,
+        body.eye-care-mode .action-button,
+        body.eye-care-mode .cart-button,
+        body.eye-care-mode .order-button,
+        body.eye-care-mode .announcement-tabs,
+        body.eye-care-mode .announcement-tab-btn,
+        body.eye-care-mode .product-card-item,
+        body.eye-care-mode .recommend-card,
+        body.eye-care-mode .book-card,
+        body.eye-care-mode .ranking-item,
+        body.eye-care-mode .hover-preview-card,
+        body.eye-care-mode .footer-guarantees .guarantee-item img,
+        body.eye-care-mode .footer-services,
+        body.eye-care-mode .service-column ul li a,
+        body.eye-care-mode .footer-links a,
+        body.eye-care-mode .copyright-area p,
+        body.eye-care-mode .licenses span {
+            background-color: #e8f5e9 !important;
+            color: #1e3a2a !important;
+            border-color: #a3c9a3 !important;
+        }
+        body.eye-care-mode .search-submit-btn {
+            background-color: #2e7d32 !important;
+        }
+        body.eye-care-mode .go-top-btn {
+            background-color: #2e7d32 !important;
+        }
+
+        /* ========== 通用容器 ========== */
+        .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+        @media (max-width: 768px) { .container { padding: 0 20px; } }
+        @media (max-width: 480px) { .container { padding: 0 16px; } }
+
+        /* ========== 顶部欢迎条 ========== */
+        .top-bar {
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #ededed;
+            height: 30px;
+            line-height: 30px;
+            font-size: 12px;
+        }
+        .top-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-left, .top-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .top-right .separator { margin: 0 4px; color: #ddd; }
+        .cart-icon-small {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .cart-icon-small img { width: 14px; height: 14px; }
+        .cart-count-badge {
+            background-color: #e4393c;
+            color: #fff;
+            border-radius: 10px;
+            padding: 0 5px;
+            font-size: 11px;
+        }
+
+        /* ========== 主头部 ========== */
+        .main-header {
+            max-width: 1320px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo img { height: 55px; }
+        .search-container {
+            flex: 1;
+            min-width: 280px;
+            max-width: 530px;
+        }
+        .search-form {
+            display: flex;
+            height: 38px;
+            border: 2px solid #c81623;
+            background-color: #fff;
+            position: relative;
+        }
+        .search-category-select {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90px;
+            padding: 0 10px;
+            background-color: #f9f9f9;
+            border-right: 1px solid #eee;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .category-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: -2px;
+            width: 160px;
+            background: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 20;
+        }
+        .search-category-select:hover .category-dropdown-menu { display: block; }
+        .category-dropdown-menu li {
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .category-dropdown-menu li:hover {
+            background-color: #f5f5f5;
+            color: #c81623;
+        }
+        .search-input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 15px;
+            font-size: 14px;
+        }
+        .search-submit-btn {
+            width: 80px;
+            background-color: #c81623;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-submit-btn svg { width: 20px; fill: #fff; }
+        .hot-search-tags {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #999;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hot-search-tags a { color: #999; }
+        .hot-search-tags a:hover { color: #c81623; }
+        .user-action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 38px;
+            background: #fff;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cart-button { border-color: #c81623; color: #c81623; }
+        .cart-button:hover {
+            background-color: #c81623;
+            color: #fff;
+        }
+        .order-button:hover {
+            color: #c81623;
+            border-color: #c81623;
+        }
+
+        /* ========== 主导航 + 轮播 ========== */
+        .main-navigation {
+            background-color: #e4393c;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .category-menu-btn {
+            background-color: #c81623;
+            color: #fff;
+            width: 190px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        .nav-links-list {
+            display: flex;
+            gap: 20px;
+            color: #fff;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        .nav-links-list li { cursor: pointer; }
+        .nav-links-list li:hover { color: #ffcccc; }
+
+        .content-grid-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 2px;
+            min-height: 420px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        /* 左侧分类 - 改为点击触发 */
+        .sidebar-container {
+            position: relative;
+            z-index: 100;
+        }
+        .sidebar-menu {
+            width: 190px;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 10px 0;
+            height: 100%;
+        }
+        .sidebar-menu li {
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .sidebar-menu li:hover {
+            background-color: #d9d9d9;
+            color: #c81623;
+        }
+        .sidebar-popup-panel {
+            display: none;
+            position: absolute;
+            left: 190px;
+            top: 0;
+            width: 680px;
+            min-height: 420px;
+            background: #fff;
+            border: 1px solid #c81623;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            padding: 15px;
+            z-index: 200;
+        }
+        .sidebar-popup-panel.show {
+            display: block;
+        }
+        .popup-row-item {
+            display: flex;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .popup-category-title {
+            width: 80px;
+            color: #c81623;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .popup-category-items {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 15px;
+        }
+        .popup-category-items span {
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+        }
+        .popup-category-items span:hover { color: #c81623; }
+
+        .main-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 280px;
+        }
+        .carousel-container {
+            position: relative;
+            background-color: #fff;
+            overflow: hidden;
+            border: 1px solid #eee;
+            aspect-ratio: 800 / 380;
+        }
+        .carousel-slide-item {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-slide-item.active { display: block; }
+        .carousel-slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fff;
+            cursor: pointer;
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .carousel-dot {
+            width: 26px;
+            height: 26px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .carousel-dot.active { background-color: #c81623; }
+        .bottom-promo-row {
+            display: flex;
+            gap: 10px;
+            height: 100px;
+        }
+        .promo-item {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #eee;
+            overflow: hidden;
+        }
+        .promo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .right-sidebar-panel {
+            width: 190px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .right-top-banner img, .right-bottom-banner img {
+            width: 100%;
+            object-fit: contain;
+            background: #fff;
+            cursor: pointer;
+        }
+        .announcement-panel {
+            background: #fff;
+            border: 1px solid #eee;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .announcement-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            background: #f9f9f9;
+        }
+        .announcement-tab-btn {
+            flex: 1;
+            padding: 8px 0;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .announcement-tab-btn.active {
+            background: #fff;
+            color: #c81623;
+            font-weight: bold;
+            border-bottom: 2px solid #c81623;
+        }
+        .announcement-content { padding: 8px 12px; }
+        .announcement-panel-content {
+            display: none;
+            font-size: 13px;
+        }
+        .announcement-panel-content.active { display: block; }
+        .announcement-item, .service-item {
+            padding: 4px 0;
+            cursor: pointer;
+        }
+        .announcement-item:hover { color: #c81623; }
+
+        /* ========== 限时抢购 ========== */
+        .flash-sale-section {
+            margin-top: 36px;
+            margin-bottom: 32px;
+        }
+        .flash-sale-header {
+            background: linear-gradient(135deg, #fff0e0 0%, #ffe6d5 100%);
+            border-radius: 32px;
+            padding: 16px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .flash-sale-icon {
+            font-size: 28px;
+            font-weight: 800;
+            background: #c73c2b;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 60px;
+        }
+        .countdown-timer-box {
+            background: #2c2c2c;
+            padding: 6px 24px;
+            border-radius: 48px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: white;
+        }
+        .time-display {
+            font-family: monospace;
+            font-size: 26px;
+            font-weight: 700;
+            background: #000000cc;
+            padding: 4px 16px;
+            border-radius: 40px;
+            letter-spacing: 2px;
+        }
+        .time-session-tabs {
+            display: flex;
+            gap: 12px;
+            background: #fff;
+            padding: 6px 18px;
+            border-radius: 60px;
+        }
+        .time-session {
+            padding: 6px 14px;
+            border-radius: 40px;
+            background: #f0ebe4;
+            cursor: default;
+            font-weight: 600;
+        }
+        .time-session.active {
+            background: #c73c2b;
+            color: white;
+        }
+        .two-column-layout {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .products-left-column {
+            flex: 2;
+            background: #fff;
+            border-radius: 28px;
+            padding: 18px 16px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+            min-width: 260px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px 12px;
+        }
+        .product-card-item {
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            padding-bottom: 12px;
+            border: 1px solid #f0e2d6;
+            transition: 0.2s;
+        }
+        .product-card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+        .product-image img {
+            width: 80%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        .product-title {
+            font-size: 13px;
+            font-weight: 500;
+            margin: 8px 8px 4px;
+        }
+        .discount-badge {
+            font-size: 11px;
+            background: #ffe1cf;
+            color: #bc4e2c;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 30px;
+        }
+
+        .recommend-sidebar {
+            flex: 1;
+            background: #fffaf5;
+            border-radius: 28px;
+            padding: 6px 5px;
+            min-width: 180px;
+        }
+        .vertical-recommend-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .recommend-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .recommend-card:hover {
+            transform: translateX(-6px);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.1);
+        }
+        .recommend-image img {
+            width: 100%;
+            height: 2.6cm;
+            object-fit: contain;
+            display: block;
+            background: #fafafa;
+        }
+
+        /* ========== 图书电子书 ========== */
+        .book-ebook-section {
+            margin: 36px 0 20px;
+            background-color: #fff;
+            border-radius: 24px;
+            padding: 20px 20px 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .section-header-tabs {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .section-header-tabs h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .tab-filter-item {
+            padding: 6px 18px;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 40px;
+        }
+        .tab-filter-item.active {
+            background: #222;
+            color: white;
+        }
+        .three-column-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr 260px;
+            gap: 20px;
+        }
+        .left-category-banner {
+            background: #e2f0d9;
+            padding: 14px;
+            border-radius: 16px;
+        }
+        .left-category-banner img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .category-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .book-grid-center {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .book-card img {
+            width: 100%;
+            height: 2cm;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .book-name {
+            font-weight: 600;
+            margin: 6px 0 2px;
+            font-size: 13px;
+        }
+        .book-price {
+            color: #c62f2f;
+            font-weight: bold;
+        }
+        .best-seller-list {
+            list-style: none;
+        }
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        .rank-number {
+            width: 24px;
+            font-weight: bold;
+        }
+        .rank-book-name {
+            flex: 1;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hover-preview-card {
+            display: none;
+            position: absolute;
+            left: -20px;
+            top: -10px;
+            transform: translateX(-100%);
+            width: 200px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 10px;
+            z-index: 300;
+            pointer-events: none;
+        }
+        .ranking-item:hover .hover-preview-card {
+            display: block;
+        }
+        .hover-preview-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 950px) {
+            .three-column-grid { grid-template-columns: 1fr; gap: 24px; }
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+            .content-grid-wrapper { flex-wrap: wrap; }
+            .sidebar-menu { width: 100%; }
+            .sidebar-popup-panel { left: 0; top: auto; width: 100%; }
+        }
+        @media (max-width: 650px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .book-grid-center { grid-template-columns: repeat(2, 1fr); }
+        }
+        .page-footer-note {
+            text-align: right;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        /* ========== 底部footer样式 ========== */
+        .footer-wrapper {
+            background-color: #f4f4f4;
+            border-top: 2px solid #e4393c;
+            padding-top: 25px;
+            width: 100%;
+        }
+        .footer-inner {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 30px 20px;
+        }
+        .footer-guarantees {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 25px;
+        }
+        .guarantee-item {
+            display: flex;
+            align-items: center;
+        }
+        .guarantee-item img {
+            width: 64px;
+            height: 64px;
+            margin-right: 12px;
+            border-radius: 80%;
+            object-fit: contain;
+            background-color: #fff;
+        }
+        .guarantee-text {
+            display: flex;
+            flex-direction: column;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        .guarantee-text span { font-weight: normal; font-size: 12px; color: #666; }
+
+        .footer-services {
+            display: flex;
+            justify-content: space-around;
+            padding: 25px 0;
+            border-bottom: 1px solid #e5e5e5;
+            margin-bottom: 20px;
+        }
+        .service-column h4 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .service-column ul li { margin-bottom: 6px; }
+        .service-column ul li a { color: #666; font-size: 13px; }
+        .service-column ul li a:hover { color: #e4393c; }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-links a { font-size: 13px; }
+        .footer-links span { color: #ccc; }
+
+        .copyright-area {
+            text-align: center;
+            line-height: 24px;
+            margin-bottom: 20px;
+        }
+        .copyright-area p { margin-bottom: 5px; color: #999; }
+        .copyright-area .licenses {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 8px 0;
+            color: #999;
+        }
+        .copyright-area .licenses span { color: #999; }
+
+        .footer-police-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .footer-police-badge img {
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+            border-radius: 0;
+        }
+
+        .footer-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-badges img { height: 45px; width: auto; }
+
+        @media (max-width: 1000px) {
+            .footer-services { flex-wrap: wrap; }
+            .service-column { width: 30%; margin-bottom: 20px; text-align: center; }
+            .footer-guarantees { flex-wrap: wrap; gap: 30px; }
+        }
+
+        /* ===== 模态框与搜索样式 ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+        .modal-card {
+            background: white; width: 420px; max-width: 92%; padding: 30px 25px;
+            border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-card h2 { text-align: center; margin-bottom: 18px; color: #c81623; font-size: 22px; }
+        .modal-card input {
+            width: 100%; padding: 12px 15px; margin: 10px 0; border: 1px solid #ddd;
+            border-radius: 40px; font-size: 14px; outline: none; transition: 0.2s;
+        }
+        .modal-card input:focus { border-color: #c81623; box-shadow: 0 0 0 2px rgba(200,22,35,0.1); }
+        .modal-card .btn {
+            width: 100%; padding: 12px; background: #c81623; color: white;
+            border: none; border-radius: 40px; font-size: 16px; font-weight: bold;
+            margin-top: 15px; cursor: pointer; transition: 0.2s;
+        }
+        .modal-card .btn:hover { background: #a0141c; }
+        .modal-link { color: #c81623; cursor: pointer; text-decoration: underline; font-weight: 500; }
+        .modal-close { position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; color: #888; }
+        .modal-close:hover { color: #333; }
+        .login-prompt { text-align: center; padding: 20px 10px; font-size: 16px; }
+        .login-prompt .blue-link { color: #0056b3; font-weight: bold; cursor: pointer; }
+
+        /* 购物车样式优化 (独立页面) */
+        .cart-modal .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .cart-modal .cart-item .cart-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: #c81623;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cart-modal .cart-item img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .cart-modal .cart-item .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-modal .cart-item .cart-item-info .name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .cart-modal .cart-item .cart-item-info .price {
+            color: #c81623;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        .cart-total {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 18px;
+            font-size: 16px;
+        }
+
+        .search-result-area {
+            margin-top: 12px; display: none; flex-wrap: wrap; gap: 15px; background: #fff;
+            padding: 18px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .search-result-item {
+            width: 160px; text-align: center; border: 1px solid #eee; border-radius: 16px;
+            padding: 12px 8px; transition: 0.2s;
+        }
+        .search-result-item:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.06); }
+        .search-result-item img { width: 100%; height: 120px; object-fit: contain; }
+        .search-result-item .name { font-weight: 500; margin: 6px 0; font-size: 13px; }
+        .search-result-item .price { color: #c81623; font-weight: bold; font-size: 15px; }
+        .add-cart-btn { background: #c81623; color: white; border: none; padding: 5px 18px; border-radius: 30px; cursor: pointer; margin-top: 6px; font-size: 12px; }
+        .add-cart-btn:hover { background: #a0141c; }
+
+        /* 回到顶部按钮 (使用SVG箭头) */
+        .go-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background-color: #c81623;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: all 0.3s;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .go-top-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .go-top-btn:hover {
+            background-color: #a0141c;
+            transform: scale(1.05);
+        }
+        .go-top-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+        .top-image { width: 100%; max-width: 1320px; margin: 0 auto; display: block; }
+
+        /* ===== 主题切换栏 ===== */
+        .theme-switch-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 8px 20px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .theme-switch-bar button {
+            padding: 4px 16px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .theme-switch-bar button:hover { background: #e5e5e5; }
+        .theme-switch-bar button.active-theme { border-color: #c81623; color: #c81623; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- 顶部图片 -->
+<img src="D:/Web/images/3/top.png" class="top-image" alt="top" onerror="this.style.display='none'">
+
+<!-- ===== 主题切换栏 ===== -->
+<div class="theme-switch-bar">
+    <button id="themeDefault" class="active-theme">☀️ 白天</button>
+    <button id="themeDark">🌙 黑夜</button>
+    <button id="themeEye">🌿 护眼</button>
+</div>
+
+<!-- ========== 顶部欢迎条 ========== -->
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <div class="top-left">
+            <span>欢迎光临当当网，请</span>
+            <a href="#" id="loginLinkTop">登录</a>
+            <span>成为会员</span>
+        </div>
+        <div class="top-right">
+            <a href="cart.html" id="cartIconTop" class="cart-icon-small">
+                <img src="./images/3/shoppingcar.png" alt="购物车">
+                <span>购物车</span>
+                <span class="cart-count-badge" id="globalCartCount">0</span>
+            </a>
+            <span class="separator">|</span>
+            <a href="#">我的订单</a>
+            <span class="separator">|</span>
+            <a href="#">我的云书房</a>
+            <span class="separator">|</span>
+            <a href="#">我的当当</a>
+            <span class="separator">|</span>
+            <a href="#">客户服务</a>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 主头部 ========== -->
+<div class="main-header">
+    <div class="logo"><img src="./images/3/tademark.png" alt="当当网"></div>
+    <div class="search-container">
+        <div class="search-form">
+            <div class="search-category-select">
+                <span>全部分类</span>
+                <span class="arrow">▼</span>
+                <ul class="category-dropdown-menu">
+                    <li>图书</li>
+                    <li>童书</li>
+                    <li>电子书</li>
+                    <li>服装</li>
+                    <li>家居</li>
+                </ul>
+            </div>
+            <input type="text" class="search-input-field" id="searchInput" placeholder="特工学校">
+            <button class="search-submit-btn" id="searchBtn">
+                <svg viewBox="0 0 1024 1024">
+                    <path d="M906.5 847.5L725.7 666.7c48.6-59.8 77.8-136 77.8-219.5 0-192.9-156.9-349.8-349.8-349.8S104 254.2 104 447.1s156.9 349.8 349.8 349.8c83.6 0 159.8-29.2 219.5-77.8l180.8 180.8c12.5 12.5 32.8 12.5 45.3 0l7.1-7.1c12.4-12.5 12.4-32.8 0-45.3zM453.7 724.9c-153.6 0-277.8-124.2-277.8-277.8 0-153.6 124.2-277.8 277.8-277.8s277.8 124.2 277.8 277.8c0 153.6-124.2 277.8-277.8 277.8z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hot-search-tags">
+            <a href="#">小狗钱钱</a>
+            <a href="#">中国方沙蟹类自然史</a>
+            <a href="#">道诡异仙手账</a>
+            <a href="#">好妈妈胜过好老师</a>
+        </div>
+    </div>
+    <div class="user-action-buttons">
+        <div class="action-button cart-button" id="cartBtnHeader">
+            <img src="./images/3/shoppingcar.png" alt="购物车"> 购物车
+        </div>
+        <div class="action-button order-button">我的订单</div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- 主导航 -->
+    <div class="main-navigation">
+        <div class="category-menu-btn">全部商品分类 ∨</div>
+        <ul class="nav-links-list">
+            <li>图书</li>
+            <li>特装书</li>
+            <li>电子书</li>
+            <li>课程</li>
+            <li>正版教材</li>
+            <li>童装童鞋</li>
+            <li>文创</li>
+        </ul>
+    </div>
+
+    <!-- 搜索结果显示区 -->
+    <div id="searchResultArea" class="search-result-area"></div>
+
+    <!-- 原有内容容器 -->
+    <div class="content-grid-wrapper">
+        <!-- 左侧分类菜单 (点击触发) -->
+        <div class="sidebar-container">
+            <div class="sidebar-menu" id="sidebarMenu">
+                <ul>
+                    <li data-category="books">图书、童书</li>
+                    <li data-category="ebooks">电子书</li>
+                    <li data-category="clothing">服饰、内衣</li>
+                    <li data-category="home">家居、家纺</li>
+                    <li data-category="food">食品、茶酒</li>
+                    <li data-category="giftcard">当当礼品卡</li>
+                </ul>
+            </div>
+            <div class="sidebar-popup-panel" id="sidebarPopup"></div>
+        </div>
+        <div class="main-content-area">
+            <div class="carousel-container" id="carouselArea">
+                <div class="carousel-dots" id="dotsContainer"></div>
+            </div>
+            <div class="bottom-promo-row">
+                <div class="promo-item"><img src="images/3/lun2(1).jpg" alt="新书上架"></div>
+                <div class="promo-item"><img src="images/3/lun2(2).jpg" alt="极价书屋"></div>
+                <div class="promo-item"><img src="images/3/lun2(3).jpg" alt="精选榜单"></div>
+                <div class="promo-item"><img src="images/3/lun2(4).jpg" alt="今日抢购"></div>
+            </div>
+        </div>
+        <div class="right-sidebar-panel">
+            <div class="right-top-banner"><img src="images/3/lunright.jpg" alt="跑鞋"></div>
+            <div class="announcement-panel">
+                <div class="announcement-tabs">
+                    <div class="announcement-tab-btn active" data-tab="info">信息公告</div>
+                    <div class="announcement-tab-btn" data-tab="service">服务公告</div>
+                </div>
+                <div class="announcement-content">
+                    <div class="announcement-panel-content active" id="tabInfo">
+                        <div class="announcement-item">图书 每满100减50</div>
+                        <div class="announcement-item">童书 每满100减50</div>
+                        <div class="announcement-item">限时抢购 低至3折</div>
+                    </div>
+                    <div class="announcement-panel-content" id="tabService">
+                        <div class="service-item">关于谨防诈骗的重要提示</div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-bottom-banner"><img src="images/3/lun2right.png" alt="礼品卡"></div>
+        </div>
+    </div>
+
+    <!-- 限时抢购 -->
+    <div class="flash-sale-section">
+        <div class="flash-sale-header">
+            <div class="flash-sale-icon">限时抢购</div>
+            <div class="countdown-timer-box">
+                <span class="countdown-label">距离下场开始</span>
+                <div class="time-display" id="countdownTimer">--:--:--</div>
+            </div>
+            <div class="time-session-tabs" id="sessionTabs">
+                <div class="time-session" data-time="00:00:00">00:00场</div>
+                <div class="time-session" data-time="12:00:00">12:00场</div>
+                <div class="time-session" data-time="16:00:00">16:00场</div>
+            </div>
+        </div>
+        <div class="two-column-layout">
+            <div class="products-left-column">
+                <div class="section-header"><h3>精选推荐 · 爆品直降</h3></div>
+                <div class="product-grid" id="goodsGrid"></div>
+                <div style="margin-top:12px;font-size:12px;text-align:center;">已抢购超26% · 手慢无</div>
+            </div>
+            <div class="recommend-sidebar">
+                <div style="font-weight:bold; font-size:18px; margin-bottom:16px;">📖 热搜推荐 · 编辑严选</div>
+                <div class="vertical-recommend-list" id="recList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图书电子书 -->
+    <div class="book-ebook-section">
+        <div class="section-header-tabs">
+            <h2>图书 · 电子书</h2>
+            <div class="tab-filter-item active">畅销推荐</div>
+            <div class="tab-filter-item">新书速递</div>
+        </div>
+        <div class="three-column-grid">
+            <div class="left-category-banner">
+                <img src="./images/3/ebookleft.jpg" alt="超级补贴">
+                <div class="category-links-grid">
+                    <div>童书</div>
+                    <div>中小学教辅</div>
+                    <div>小说</div>
+                    <div>文学</div>
+                    <div>历史</div>
+                    <div>全部分类</div>
+                </div>
+            </div>
+            <div class="book-grid-center" id="bookGrid"></div>
+            <div class="right-panel">
+                <div class="rank-tabs">
+                    <div class="rank-tab active">图书畅销榜</div>
+                </div>
+                <ol class="best-seller-list" id="rankList"></ol>
+            </div>
+        </div>
+        <div class="page-footer-note">排行榜实时更新 · 悬停查看封面简介</div>
+    </div>
+</div>
+
+<!-- ========== 底部footer ========== -->
+<div class="footer-wrapper">
+    <div class="footer-inner">
+        <div class="footer-guarantees">
+            <div class="guarantee-item">
+                <img src="images/3/bottommark (1).png" alt="正规渠道">
+                <div class="guarantee-text">正规渠道<br><span>正品保障</span></div>
+            </div>
+            <div class="guarantee-item">
+                <img src="images/3/bottommark (2).png" alt="625城市">
+                <div class="guarantee-text">625城市<br><span>次日达到</span></div>
+            </div>
+            <div class="guarantee-item">
+                <img src="images/3/bottommark (3).png" alt="退换无忧">
+                <div class="guarantee-text">退换无忧<br><span>购物无忧</span></div>
+            </div>
+        </div>
+        <div class="footer-services">
+            <div class="service-column"><h4>购物指南</h4><ul><li><a href="#">购物流程</a></li><li><a href="#">发票制度</a></li><li><a href="#">服务协议</a></li><li><a href="#">会员优惠</a></li></ul></div>
+            <div class="service-column"><h4>支付方式</h4><ul><li><a href="#">网上支付</a></li><li><a href="#">礼品卡支付</a></li><li><a href="#">银行转账</a></li><li><a href="#">礼券支付</a></li></ul></div>
+            <div class="service-column"><h4>订单服务</h4><ul><li><a href="#">配送服务查询</a></li><li><a href="#">订单状态说明</a></li><li><a href="#">自助取消订单</a></li><li><a href="#">自助修改订单</a></li></ul></div>
+            <div class="service-column"><h4>配送方式</h4><ul><li><a href="#">当日达</a></li><li><a href="#">次日达</a></li><li><a href="#">订单自提</a></li><li><a href="#">验货与签收</a></li></ul></div>
+            <div class="service-column"><h4>退换货</h4><ul><li><a href="#">退换货服务查询</a></li><li><a href="#">自助申请退换货</a></li><li><a href="#">退换货进度查询</a></li><li><a href="#">退款方式和时间</a></li></ul></div>
+            <div class="service-column"><h4>商家服务</h4><ul><li><a href="#">商家中心</a></li><li><a href="#">运营服务</a></li></ul></div>
+        </div>
+        <div class="footer-links">
+            <a href="#">公司简介</a><span>|</span><a href="#">网站联盟</a><span>|</span><a href="#">当当招商</a><span>|</span><a href="#">机构销售</a><span>|</span><a href="#">手机当当</a><span>|</span><a href="#">官方Blog</a><span>|</span><a href="#">知识产权</a><span>|</span><a href="#">热词搜索</a>
+        </div>
+        <div class="copyright-area">
+            <p>Copyright 2004 - 2024 当当网, All Rights Reserved</p>
+            <div class="licenses"><span>京ICP证041189号</span><span>|</span><span>出版物经营许可证 新出发京批字第直0673号</span><span>|</span><span>食品经营许可证：JY11101050363440</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 回到顶部按钮 ========== -->
+<div class="go-top-btn" id="goTopBtn">
+    <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</div>
+
+<script>
+    // ========== 全局变量 ==========
+    let currentUser = null; // { phone, password }
+    let cart = []; // [{ id, name, price, img, checked }]
+    let cartCount = 0;
+    let productDB = [];
+
+    // ========== 辅助 ==========
+    function updateCartBadge() {
+        document.querySelectorAll('.cart-count-badge').forEach(el => el.textContent = cartCount);
+    }
+    function isLoggedIn() { return currentUser !== null; }
+
+    // ========== 模态框 ==========
+    function showModal(html) {
+        const modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.innerHTML = `<div class="modal-card">${html}</div>`;
+        document.body.appendChild(modal);
+        const closeBtn = modal.querySelector('.modal-close');
+        if(closeBtn) closeBtn.addEventListener('click', () => modal.remove());
+        modal.addEventListener('click', (e) => { if(e.target === modal) modal.remove(); });
+        return modal;
+    }
+
+    // ========== 登录 ==========
+    function showLogin() {
+        const modal = showModal(`
+            <div class="modal-close">×</div>
+            <h2>登录</h2>
+            <input type="text" id="loginPhone" placeholder="手机号">
+            <input type="password" id="loginPassword" placeholder="密码">
+            <button class="btn" id="loginBtn">登录</button>
+            <p style="margin-top:12px;">没有账号？<span class="modal-link" id="goToRegister">立即注册</span></p>
+            <img src="D:/Web/images/3/log.png" style="width:100%;margin-top:12px;border-radius:12px;" onerror="this.style.display='none'">
+        `);
+        modal.querySelector('#loginBtn').addEventListener('click', () => {
+            const phone = modal.querySelector('#loginPhone').value.trim();
+            const pwd = modal.querySelector('#loginPassword').value;
+            if (!phone || !pwd) { alert('请输入手机号和密码'); return; }
+            if (!/^1\d{10}$/.test(phone)) { alert('手机号格式不正确'); return; }
+            if (currentUser && currentUser.phone === phone && currentUser.password === pwd) {
+                alert('登录成功！');
+                modal.remove();
+            } else {
+                alert('手机号或密码错误，请重新输入');
+            }
+        });
+        modal.querySelector('#goToRegister').addEventListener('click', () => { modal.remove(); showRegister(); });
+    }
+
+    function showRegister() {
+        const modal = showModal(`
+            <div class="modal-close">×</div>
+            <h2>注册</h2>
+            <input type="text" id="regPhone" placeholder="手机号">
+            <input type="text" id="regCode" placeholder="验证码 (6位数字)">
+            <input type="password" id="regPassword" placeholder="密码(数字+字母,至少6位)">
+            <button class="btn" id="registerBtn">注册</button>
+            <p style="margin-top:12px;">已有账号？<span class="modal-link" id="goToLogin">去登录</span></p>
+            <img src="D:/Web/images/3/log.png" style="width:100%;margin-top:12px;border-radius:12px;" onerror="this.style.display='none'">
+        `);
+        modal.querySelector('#registerBtn').addEventListener('click', () => {
+            const phone = modal.querySelector('#regPhone').value.trim();
+            const code = modal.querySelector('#regCode').value.trim();
+            const pwd = modal.querySelector('#regPassword').value;
+            if (!phone || !code || !pwd) { alert('请完整填写信息'); return; }
+            if (!/^1\d{10}$/.test(phone)) { alert('手机号格式不正确'); return; }
+            if (!/^\d{6}$/.test(code)) { alert('验证码必须为6位数字'); return; }
+            if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/.test(pwd)) {
+                alert('密码需包含数字和字母，至少6位'); return;
+            }
+            if (currentUser && currentUser.phone === phone) { alert('该手机号已注册'); return; }
+            currentUser = { phone, password: pwd };
+            alert('注册成功，自动跳转登录');
+            modal.remove();
+            showLogin();
+        });
+        modal.querySelector('#goToLogin').addEventListener('click', () => { modal.remove(); showLogin(); });
+    }
+
+    // ========== 购物车页面 (独立跳转) ==========
+    function showCartPage() {
+        window.location.href = 'cart.html';
+    }
+
+    // ========== 搜索 ==========
+    function performSearch(keyword) {
+        const area = document.getElementById('searchResultArea');
+        if (!keyword.trim()) { area.style.display = 'none'; return; }
+        const results = productDB.filter(p => p.name.includes(keyword));
+        if (results.length === 0) {
+            area.innerHTML = '<p style="padding:12px;">未找到相关商品</p>';
+            area.style.display = 'block';
+            return;
+        }
+        let html = '';
+        results.forEach(p => {
+            html += `
+                <div class="search-result-item">
+                    <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/150x150'">
+                    <div class="name">${p.name}</div>
+                    <div class="price">¥${p.price}</div>
+                    <button class="add-cart-btn" data-id="${p.id}">加入购物车</button>
+                    <button class="detail-btn" data-id="${p.id}" style="background:#888;color:#fff;border:none;padding:4px 12px;border-radius:30px;margin-top:4px;font-size:12px;cursor:pointer;">详情</button>
+                </div>
+            `;
+        });
+        area.innerHTML = html;
+        area.style.display = 'flex';
+        area.querySelectorAll('.add-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                const product = productDB.find(p => p.id === id);
+                if (product) {
+                    cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, checked: true });
+                    cartCount++;
+                    updateCartBadge();
+                    alert('已加入购物车');
+                }
+            });
+        });
+        area.querySelectorAll('.detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                const product = productDB.find(p => p.id === id);
+                if (product) {
+                    alert('商品详情页跳转 (模拟) 商品：' + product.name);
+                }
+            });
+        });
+    }
+
+    // ========== 初始化商品库 ==========
+    function initProductDB() {
+        const names = ["现代文学巨匠茅盾经典","二十世纪中文小说杰出代表","小学语文同步阅读","语文大阅读·经典名著","纽伯瑞国际金奖作品","我从未辜负这滚烫人间","林家铺子","五六年级课外阅读","孩子看不进历史书？","镜花缘"];
+        const prices = [9.9,12.8,7.1,22.4,9.7,35,13.5,19.8,1,12.8];
+        for (let i=0; i<10; i++) {
+            productDB.push({ id: i+1, name: names[i], price: prices[i], img: `images/3/limit(${i+1}).jpg` });
+        }
+        const bookNames = ['主角','中国航天强国70年','因为独特','少年读史记','信任养育','终身成长'];
+        const bookPrices = [47.5,398,46.3,85,39,32.3];
+        for (let i=0; i<6; i++) {
+            productDB.push({ id: 20+i, name: bookNames[i], price: bookPrices[i], img: `images/3/ebook(${i+1}).jpg` });
+        }
+    }
+
+    // ========== 回到顶部功能 ==========
+    function setupGoTop() {
+        const btn = document.getElementById('goTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+        btn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // ========== 主题切换 ==========
+    function setupThemes() {
+        const body = document.body;
+        const defaultBtn = document.getElementById('themeDefault');
+        const darkBtn = document.getElementById('themeDark');
+        const eyeBtn = document.getElementById('themeEye');
+
+        defaultBtn.addEventListener('click', () => {
+            body.classList.remove('dark-mode', 'eye-care-mode');
+            defaultBtn.classList.add('active-theme');
+            darkBtn.classList.remove('active-theme');
+            eyeBtn.classList.remove('active-theme');
+        });
+        darkBtn.addEventListener('click', () => {
+            body.classList.remove('eye-care-mode');
+            body.classList.add('dark-mode');
+            darkBtn.classList.add('active-theme');
+            defaultBtn.classList.remove('active-theme');
+            eyeBtn.classList.remove('active-theme');
+        });
+        eyeBtn.addEventListener('click', () => {
+            body.classList.remove('dark-mode');
+            body.classList.add('eye-care-mode');
+            eyeBtn.classList.add('active-theme');
+            defaultBtn.classList.remove('active-theme');
+            darkBtn.classList.remove('active-theme');
+        });
+    }
+
+    // ========== 事件绑定 ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        initProductDB();
+        setupGoTop();
+        setupThemes();
+
+        document.getElementById('loginLinkTop').addEventListener('click', (e) => { e.preventDefault(); showLogin(); });
+        document.querySelectorAll('.cart-button, #cartIconTop, #cartBtnHeader').forEach(el => {
+            el.addEventListener('click', (e) => { e.preventDefault(); showCartPage(); });
+        });
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            performSearch(document.getElementById('searchInput').value);
+        });
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            if(e.key === 'Enter') performSearch(e.target.value);
+        });
+
+        // 保留原有初始化
+        initializeCarousel();
+        setupSidebarHover();
+        setupAnnouncementTabs();
+        loadFlashSaleProducts();
+        startCountdownTimer();
+        loadBookSection();
+        updateCartBadge();
+    });
+
+    // ========== 原有功能函数（保持不变） ==========
+    function initializeCarousel() {
+        const totalSlides = 4; let currentSlideIndex = 0;
+        const carouselContainer = document.getElementById('carouselArea');
+        const slidesWrapper = document.createElement('div');
+        slidesWrapper.style.width = '100%'; slidesWrapper.style.height = '100%';
+        for (let i = 1; i <= totalSlides; i++) {
+            let slide = document.createElement('div');
+            slide.className = 'carousel-slide-item' + (i === 1 ? ' active' : '');
+            let img = document.createElement('img');
+            img.src = `images/3/lun(${i}).jpg`; img.alt = `轮播图${i}`;
+            slide.appendChild(img); slidesWrapper.appendChild(slide);
+        }
+        carouselContainer.insertBefore(slidesWrapper, carouselContainer.firstChild);
+        const dotsContainer = document.getElementById('dotsContainer');
+        for (let i = 0; i < totalSlides; i++) {
+            let dot = document.createElement('div');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.textContent = i + 1;
+            dot.addEventListener('click', () => switchToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        function switchToSlide(index) {
+            document.querySelectorAll('.carousel-slide-item').forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+            currentSlideIndex = index;
+        }
+        setInterval(() => {
+            let nextIndex = (currentSlideIndex + 1) % totalSlides;
+            switchToSlide(nextIndex);
+        }, 3000);
+    }
+    function setupSidebarHover() {
+        const categoryData = {
+            books: { rows: [{ category: '热门', items: ['小说', '文学', '童书'] }] },
+            ebooks: { rows: [{ category: '电子书', items: ['畅销', '新书'] }] },
+            clothing: { rows: [{ category: '服饰', items: ['男装', '女装'] }] },
+            home: { rows: [{ category: '家居', items: ['床品', '收纳'] }] },
+            food: { rows: [{ category: '食品', items: ['零食', '茶酒'] }] },
+            giftcard: { rows: [{ category: '礼品卡', items: ['电子卡', '实体卡'] }] }
+        };
+        const sidebarItems = document.querySelectorAll('.sidebar-menu li');
+        const popupPanel = document.getElementById('sidebarPopup');
+        let currentPopupCategory = null;
+
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const category = this.getAttribute('data-category');
+                if (currentPopupCategory === category && popupPanel.classList.contains('show')) {
+                    popupPanel.classList.remove('show');
+                    currentPopupCategory = null;
+                    return;
+                }
+                if (categoryData[category]) {
+                    let html = '';
+                    categoryData[category].rows.forEach(row => {
+                        html += `
+                            <div class="popup-row-item">
+                                <div class="popup-category-title">${row.category}</div>
+                                <div class="popup-category-items">
+                                    ${row.items.map(text => `<span>${text}</span>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    popupPanel.innerHTML = html;
+                    popupPanel.classList.add('show');
+                    currentPopupCategory = category;
+                } else {
+                    popupPanel.classList.remove('show');
+                    currentPopupCategory = null;
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.sidebar-container')) {
+                popupPanel.classList.remove('show');
+                currentPopupCategory = null;
+            }
+        });
+    }
+    function setupAnnouncementTabs() {
+        document.querySelectorAll('.announcement-tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                let targetTab = button.getAttribute('data-tab');
+                document.querySelectorAll('.announcement-tab-btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                document.querySelectorAll('.announcement-panel-content').forEach(content => content.classList.remove('active'));
+                document.getElementById(`tab${targetTab === 'info' ? 'Info' : 'Service'}`).classList.add('active');
+            });
+        });
+    }
+    function loadFlashSaleProducts() {
+        const productNames = ["现代文学巨匠茅盾经典","二十世纪中文小说杰出代表","小学语文同步阅读","语文大阅读·经典名著","纽伯瑞国际金奖作品","我从未辜负这滚烫人间","林家铺子","五六年级课外阅读","孩子看不进历史书？","镜花缘"];
+        const soldPercentages = ['22%','20%','26%','18%','30%','27%','24%','19%','26%','31%'];
+        const productPrices = ['¥9.9','¥12.8','¥7.1','¥22.4','¥9.7','¥35','¥13.5','¥19.8','¥1','¥12.8'];
+        const productsGrid = document.getElementById('goodsGrid');
+        if (productsGrid) {
+            let gridHtml = '';
+            for (let i = 1; i <= 10; i++) {
+                gridHtml += `
+                    <div class="product-card-item">
+                        <div class="product-image"><img src="images/3/limit(${i}).jpg" onerror="this.src='https://placehold.co/200x200'" alt="${productNames[i-1]}"></div>
+                        <div class="product-title">${productNames[i-1]}</div>
+                        <div class="discount-badge">${soldPercentages[i-1]} · ${productPrices[i-1]}</div>
+                    </div>
+                `;
+            }
+            productsGrid.innerHTML = gridHtml;
+        }
+        const recommendList = document.getElementById('recList');
+        if (recommendList) {
+            let recommendHtml = '';
+            for (let i = 1; i <= 4; i++) {
+                recommendHtml += `
+                    <div class="recommend-card">
+                        <div class="recommend-image">
+                            <img src="images/3/recommand(${i}).jpg" onerror="this.src='https://placehold.co/300x150'" alt="推荐商品${i}">
+                        </div>
+                    </div>
+                `;
+            }
+            recommendList.innerHTML = recommendHtml;
+        }
+    }
+    function startCountdownTimer() {
+        const saleSessions = [{ hour: 0 }, { hour: 12 }, { hour: 16 }];
+        function updateCountdownDisplay() {
+            let now = new Date();
+            let nextSessionTime = new Date(); let sessionFound = false;
+            for (let session of saleSessions) {
+                let candidateTime = new Date();
+                candidateTime.setHours(session.hour, 0, 0, 0);
+                if (candidateTime >= now) { nextSessionTime = candidateTime; sessionFound = true; break; }
+            }
+            if (!sessionFound) {
+                let tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(0, 0, 0, 0);
+                nextSessionTime = tomorrow;
+            }
+            let timeDifference = Math.max(0, nextSessionTime - now);
+            let hours = String(Math.floor(timeDifference / 3600000)).padStart(2, '0');
+            let minutes = String(Math.floor((timeDifference % 3600000) / 60000)).padStart(2, '0');
+            let seconds = String(Math.floor((timeDifference % 60000) / 1000)).padStart(2, '0');
+            document.getElementById('countdownTimer').innerText = `${hours}:${minutes}:${seconds}`;
+            let currentHour = now.getHours();
+            let activeIndex = (currentHour < 12) ? 0 : (currentHour < 16) ? 1 : 2;
+            document.querySelectorAll('.time-session').forEach((session, index) => {
+                session.classList.toggle('active', index === activeIndex);
+            });
+        }
+        setInterval(updateCountdownDisplay, 1000);
+        updateCountdownDisplay();
+    }
+    function loadBookSection() {
+        const booksData = [
+            { name: '主角', price: '¥47.50', originalPrice: '¥95.00', image: 'ebook(1).jpg' },
+            { name: '中国航天强国70年', price: '¥398.00', originalPrice: '¥698.00', image: 'ebook(2).jpg' },
+            { name: '因为独特', price: '¥46.30', originalPrice: '¥69.00', image: 'ebook(3).jpg' },
+            { name: '少年读史记', price: '¥85.00', originalPrice: '¥100.00', image: 'ebook(4).jpg' },
+            { name: '信任养育', price: '¥39.00', originalPrice: '¥68.00', image: 'ebook(5).jpg' },
+            { name: '终身成长', price: '¥32.30', originalPrice: '¥49.80', image: 'ebook(6).jpg' }
+        ];
+        const bookGrid = document.getElementById('bookGrid');
+        if (bookGrid) {
+            let booksHtml = '';
+            booksData.forEach(book => {
+                booksHtml += `
+                    <div class="book-card">
+                        <img src="images/3/${book.image}" alt="${book.name}">
+                        <div class="book-name">${book.name}</div>
+                        <div class="book-price">${book.price} <del>${book.originalPrice}</del></div>
+                    </div>
+                `;
+            });
+            bookGrid.innerHTML = booksHtml;
+        }
+        const rankingData = [
+            { name: '青铜葵花', description: '曹文轩经典儿童文学', image: 'bestseller(1).jpg' },
+            { name: '脑筋急转弯999问', description: '益智游戏', image: 'bestseller(2).jpg' },
+            { name: '波西和皮普7册套装', description: '情绪管理绘本', image: 'bestseller(3).jpg' },
+            { name: '被讨厌的勇气', description: '阿德勒心理学', image: 'bestseller(4).jpg' },
+            { name: '泥潭', description: '刘慈欣科幻', image: 'bestseller(5).jpg' },
+            { name: '云边有个小卖部', description: '张嘉佳治愈', image: 'bestseller(6).jpg' },
+            { name: '透过地理看历史', description: '地理历史', image: 'bestseller(7).jpg' },
+            { name: '活着', description: '余华经典', image: 'bestseller(8).jpg' },
+            { name: '三体全3册', description: '科幻巅峰', image: 'bestseller(9).jpg' },
+            { name: '波西和皮普11册', description: '超值套装', image: 'bestseller(10).jpg' }
+        ];
+        const rankList = document.getElementById('rankList');
+        if (rankList) {
+            let rankingHtml = '';
+            rankingData.forEach((item, index) => {
+                rankingHtml += `
+                    <li class="ranking-item">
+                        <span class="rank-number">${index + 1}</span>
+                        <span class="rank-book-name">${item.name}</span>
+                        <div class="hover-preview-card">
+                            <img src="images/3/${item.image}" alt="封面">
+                            <div class="hover-title">${item.name}</div>
+                            <div class="hover-desc">${item.description}</div>
+                        </div>
+                    </li>
+                `;
+            });
+            rankList.innerHTML = rankingHtml;
+        }
+    }
+</script>
+</body>
+</html>
